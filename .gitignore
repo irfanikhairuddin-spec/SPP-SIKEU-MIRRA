@@ -1,0 +1,12 @@
+sikeu-spp/database/*.sqlite
+sikeu-spp/database/*.sqlite-wal
+sikeu-spp/database/*.sqlite-shm
+sikeu-spp/backend/.env
+sikeu-spp/backend/target/
+sikeu-spp/bot-wa/session/*
+!sikeu-spp/bot-wa/session/.gitkeep
+sikeu-spp/uploads/bukti_bayar/*
+!sikeu-spp/uploads/bukti_bayar/.gitkeep
+sikeu-spp/bot-wa/__pycache__/
+sikeu-spp/bot-wa/build/
+sikeu-spp/bot-wa/dist/
