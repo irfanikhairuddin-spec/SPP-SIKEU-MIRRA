@@ -1,0 +1,47 @@
+[package]
+name = "sikeu-backend"
+version = "1.0.0"
+edition = "2021"
+authors = ["MI Raden Rahmat Balongbendo"]
+description = "SIKEU-SPP Backend - Sistem Informasi Keuangan SPP (LP Ma'arif NU)"
+publish = false
+
+# Profil release dioptimalkan untuk PC RAM 4GB: ukuran biner kecil & RAM rendah.
+[profile.release]
+opt-level = "z"     # Optimasi ukuran maksimum
+lto = true          # Link-Time Optimization
+codegen-units = 1   # Ukuran biner lebih kecil
+strip = true        # Buang symbol & debug info
+panic = "abort"     # Tidak perlu unwinding table -> lebih ringan
+
+[dependencies]
+# --- Web Framework (stabil) ---
+axum = { version = "0.7", features = ["multipart"] }
+tokio = { version = "1.36", features = ["full"] }
+tower-http = { version = "0.5", features = ["fs", "cors", "trace"] }
+
+# --- Database: SQLite zero-service, single file ---
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# --- Serialisasi ---
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# --- Autentikasi & Keamanan ---
+jsonwebtoken = "9"
+bcrypt = "0.15"
+
+# --- Waktu / Tanggal (format ISO + timezone lokal) ---
+chrono = { version = "0.4", features = ["serde"] }
+
+# --- Konfigurasi & Utilitas ---
+dotenvy = "0.15"
+thiserror = "1.0"
+multer = "3.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1.8", features = ["v4"] }
+
+[target.'cfg(windows)'.dependencies]
+# Buka browser otomatis saat aplikasi start (Windows default browser)
+open = "5"
